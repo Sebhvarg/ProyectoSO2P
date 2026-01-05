@@ -1,0 +1,6 @@
+FROM gcc:latest
+COPY . /app
+WORKDIR /app
+RUN gcc -o broker broker.c -DSTANDALONE -pthread
+EXPOSE 8080
+CMD ["./broker"]

@@ -1,0 +1,17 @@
+version: "3"
+services:
+  broker:
+    build:
+      context: .
+      dockerfile: Dockerfile.broker
+    ports:
+      - "8080:8080"
+  producer:
+    build:
+      context: .
+      dockerfile: Dockerfile.producer
+    depends_on:
+      - broker
+    environment:
+      - TARGET_HOST=broker
+    command: ["./producer", "8080"]

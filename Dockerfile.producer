@@ -1,0 +1,5 @@
+FROM gcc:latest
+COPY . /app
+WORKDIR /app
+RUN gcc -o producer producer.c -DSTANDALONE -pthread
+CMD ["./producer", "8080"]
